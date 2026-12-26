@@ -205,6 +205,12 @@ header nav ul {
     margin-bottom: 1.5em;
 }
 
+.content-section blockquote[cite] {
+    border-left: 0.5em solid var(--alabaster-grey);
+    padding-inline-start: 0.5em;
+    margin-inline-start: 0;
+}
+
 /**
 postlist component
 **/
@@ -223,6 +229,47 @@ postlist component
 
 .postlist-item {
     margin-bottom: 1.5em;
+    padding: 0.5em;
+}
+
+.postlist--post:nth-of-type(1) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 360) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--post:nth-of-type(2) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 300) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--post:nth-of-type(3) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 240) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--post:nth-of-type(4) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 180) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--post:nth-of-type(5) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 120) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--post:nth-of-type(6) {
+    /*border-left: 0.5em solid var(--at-depth-3);*/
+    border-left: 0.5em solid hsl(random(property-scoped, 0, 60) 50% 50%);
+    padding-left: 1em;
+}
+
+.postlist--linkpost {
+    font-style: italic;
 }
 
 .postlist-link {
@@ -294,18 +341,13 @@ postlist component
     transform: rotate(-1deg);
 }
 
-@media (min-width: 680px) {
-    footer ul {
-        display: flex;
-        justify-content: space-between;
-    }
-}
-
 footer ul {
-    padding: 0.5em;
-    list-style: none;
-    margin: 4em auto 0;
+    display: grid;
+    font-size: 0.9em;
+    list-style-type: none;
+    margin: 0.5em auto;
     max-width: 640px;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
 }
 
 /**
