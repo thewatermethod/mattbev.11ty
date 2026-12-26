@@ -5,6 +5,11 @@
     <ul class="current-project-list">
     {% for project in currentProjects | reverse %}
         <li>
+            {% if project.data.thumbnail %}
+               <div>
+                   <img src="{{ project.data.thumbnail }}" alt="" /><!-- empty alt as title is displayed -->
+               </div>
+            {% endif %}
             {% if project.data.link %}
                 <a href="{{ project.data.link }}">
             {% endif %}

@@ -11,7 +11,7 @@ layout: layouts/base.njk
     <div class="bookshelf__year">
         {% for year, books in collections.booksByYear %}
             <div class="bookshelf__year__books">
-                <h2>{{ year }}</h2>
+                <h2>{{ year }} ({{books.length}})</h2>
                 <ul>
                     {% for book in books %}
                         <li><strong>{{ book.title }}</strong> by {{ book.author }}{% if book.reread %} (reread){% endif %}</li>
@@ -22,4 +22,3 @@ layout: layouts/base.njk
     </div>
 </div>
 {% endif %}
-

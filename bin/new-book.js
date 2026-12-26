@@ -1,12 +1,12 @@
 const fs = require("node:fs");
-const slugify = require("slugify");
+const bookSlug = require("../lib/bookSlug");
 
 async function newBook(title, author, date) {
   if (!title || !author || !date) {
     throw new Error("Usage: book <book title> <author> <date>");
   }
 
-  const slug = slugify(title).toLowerCase();
+  const slug = bookSlug(title);
 
   console.log(`Creating new book: ${title}`);
   console.log(`Slug: ${slug}`);
@@ -16,8 +16,8 @@ async function newBook(title, author, date) {
   await fs.promises.writeFile(
     `./books/${slug}.md`,
     `---
-title: "${title}"
-author: "${author}"
+title: ${JSON.stringify(title)}
+author: ${JSON.stringify(author)}
 date: ${date}
 ---
     `,

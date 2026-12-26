@@ -11,6 +11,8 @@
     "start": "npx @11ty/eleventy --serve",
     "maker": "./bin/maker.sh",
     "refresh-books": "node ./bin/refresh-books.js",
+    "refresh-currently-reading": "node ./bin/refresh-currently-reading.js",
+    "test:books": "node --test tests/storyGraph.test.js tests/books.test.js",
     "postinstall": "npx playwright install",
     "backup-tumblr": "node ./bin/backup-tumblr.js",
     "test:tumblr": "node --test tests/tumblr.test.js"
